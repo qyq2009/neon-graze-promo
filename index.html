@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>掠光 Neon Graze · 单手 3D 霓虹走廊跑酷</title>
+<meta name="description" content="《掠光》是一款单手 3D 走廊跑酷：在 3 条车道上疾驰，跳过高栏、擦过低墙，越贴近障碍分数越高。">
+<style>
+:root{
+  --bg:#0e0f22;
+  --panel:#171a33;
+  --warm:#fff4e0;
+  --magenta:#ff3d9a;
+  --cyan:#37e6ff;
+  --red:#ff5b6e;
+  --gold:#ffd23e;
+  --text:#f2f3ff;
+  --muted:#a9aed6;
+  --line:rgba(150,160,220,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  background:
+    radial-gradient(900px 500px at 12% 8%, rgba(55,230,255,.20), transparent 60%),
+    radial-gradient(800px 500px at 92% 18%, rgba(255,61,154,.20), transparent 60%),
+    linear-gradient(160deg,#12142b 0%,#1a1030 100%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding:40px 20px;
+  overflow-x:hidden;
+}
+.wrap{max-width:760px;margin:0 auto;width:100%}
+
+.kicker{font-size:13px;letter-spacing:.42em;color:var(--cyan);margin-bottom:14px;text-transform:uppercase}
+h1{font-size:clamp(56px,15vw,104px);line-height:.96;font-weight:900;letter-spacing:-.01em;color:var(--warm);
+  text-shadow:0 0 24px rgba(255,244,224,.45)}
+h1 .en{display:block;font-size:clamp(15px,3.2vw,24px);letter-spacing:.4em;color:var(--magenta);
+  text-shadow:0 0 16px rgba(255,61,154,.6);margin-top:16px;font-weight:700}
+.lead{margin-top:22px;font-size:clamp(16px,3.6vw,20px);color:var(--text);max-width:600px}
+.lead b{color:var(--cyan)}
+.badge{display:inline-block;margin-top:16px;padding:7px 16px;border-radius:999px;font-size:13px;
+  background:rgba(55,230,255,.10);border:1px solid rgba(55,230,255,.4);color:var(--cyan);letter-spacing:.08em}
+
+/* 车道图（装饰，简洁三条线） */
+.lanes{position:relative;height:86px;margin:44px 0 0;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#141735,#1d1a3d);border:1px solid var(--line)}
+.lanes i{position:absolute;top:0;bottom:0;width:2px;background:rgba(55,230,255,.28)}
+.lanes i:nth-child(1){left:33%}.lanes i:nth-child(2){left:67%}
+.lanes .glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle,var(--warm) 0%,var(--magenta) 62%,transparent 70%);
+  filter:drop-shadow(0 0 22px var(--magenta));animation:run 2.6s ease-in-out infinite}
+@keyframes run{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 60px),calc(-50% - 12px))}}
+.lanes .bar{position:absolute;height:14px;border-radius:4px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.lanes .bar.b1{left:9%;top:38px;width:19%}
+.lanes .bar.b2{right:11%;top:38px;width:17%}
+.lanes .c{position:absolute;width:9px;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.lanes .c.c1{left:30%;top:18px}.lanes .c.c2{left:70%;top:60px}
+
+/* 玩法 */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:38px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.f .ic{font-size:22px;margin-bottom:8px}
+.f h3{font-size:15px;color:var(--warm);margin-bottom:5px}
+.f p{font-size:13px;color:var(--muted)}
+
+/* 操作 */
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{padding:8px 15px;border-radius:999px;font-size:14px;background:rgba(255,61,154,.10);
+  border:1px solid rgba(255,61,154,.38);color:var(--text)}
+.chip b{color:var(--magenta);margin-right:6px}
+
+footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer .dt{color:var(--magenta)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">ONE-THUMB 3D RUNNER</div>
+  <h1>掠光<span class="en">NEON GRAZE</span></h1>
+
+  <p class="lead">霓虹走廊，3 条车道。<b>上滑跳过高栏，左右滑擦过低墙</b>——越贴近障碍，分数倍率越高。</p>
+  <span class="badge">一根拇指 · 单局 ≤ 3 分钟 · 死亡 1 秒重开</span>
+
+  <div class="lanes" aria-hidden="true">
+    <i></i><i></i>
+    <span class="bar b1"></span><span class="bar b2"></span>
+    <span class="c c1"></span><span class="c c2"></span>
+    <span class="glow"></span>
+  </div>
+
+  <div class="features">
+    <div class="f"><div class="ic">⚡</div><h3>差一点死</h3><p>擦边跳过的瞬间，分数倍率拉满</p></div>
+    <div class="f"><div class="ic">🪙</div><h3>只解锁外观</h3><p>不养不练，没有数值成长</p></div>
+    <div class="f"><div class="ic">🔁</div><h3>死了就重开</h3><p>一键再来，不逼你耗着</p></div>
+  </div>
+
+  <div class="how">
+    <span class="chip"><b>↑</b>上滑 · 跳</span>
+    <span class="chip"><b>↑↑</b>连上滑 · 二段跳</span>
+    <span class="chip"><b>← →</b>左右滑 · 换道</span>
+  </div>
+
+  <footer>
+    <span>掠光 <span class="dt">◆</span> Neon Graze</span>
+    <span>Godot 4.7 · 手机触屏 · 即将上线</span>
+  </footer>
+
+</div>
+</body>
+</html>
